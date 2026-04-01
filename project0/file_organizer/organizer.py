@@ -3,7 +3,7 @@
 from pathlib import Path
 import shutil
 from config import WATCH_FOLDER, FILE_CATEGORIES
-from utils import get_timestamp, get_file_extension
+from utils import get_timestamp, get_file_extension, is_file_ready
 import logging
 
 def get_category(extension):
@@ -33,6 +33,13 @@ def organize_file(file_path: Path):
         logging.error(f"Error moving {file_path}: {e}")
 
 def organize_all():
+
     for file in WATCH_FOLDER.iterdir():
         if file.is_file():
-            organize_file(file)
+            try:
+                if is_file_ready(str(file)):
+                    organize_file(file)
+                else:
+                    logging.warning(f"Skipping (not ready): {file}")
+            except Exception as e:
+                logging.error(f"Error processing {file}: {e}")
