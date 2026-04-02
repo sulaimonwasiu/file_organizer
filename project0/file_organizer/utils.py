@@ -1,5 +1,7 @@
 from datetime import datetime
 import time, os
+from pathlib import Path
+from config import WATCH_FOLDER, FILE_CATEGORIES
 
 def get_timestamp():
     return datetime.now().strftime("%Y-%m-%d_%H-%M-%S")

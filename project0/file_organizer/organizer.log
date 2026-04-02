@@ -1,41 +1,9 @@
-2026-04-01 00:20:33,368 - INFO - Moved /Users/mac/Downloads/googlechrome.dmg → /Users/mac/Downloads/Others/2026-04-01_00-20-33_googlechrome.dmg
-2026-04-01 00:20:33,369 - INFO - Moved /Users/mac/Downloads/.DS_Store → /Users/mac/Downloads/Others/2026-04-01_00-20-33_.DS_Store
-2026-04-01 00:20:33,370 - INFO - Moved /Users/mac/Downloads/Full-stack Growth Engineer Prescreening..Wasiu_Sulaimon.docx → /Users/mac/Downloads/Documents/2026-04-01_00-20-33_Full-stack Growth Engineer Prescreening..Wasiu_Sulaimon.docx
-2026-04-01 00:20:33,370 - INFO - Moved /Users/mac/Downloads/.localized → /Users/mac/Downloads/Others/2026-04-01_00-20-33_.localized
-2026-04-01 00:20:33,371 - INFO - Moved /Users/mac/Downloads/Full-stack Growth Engineer Prescreening.docx → /Users/mac/Downloads/Documents/2026-04-01_00-20-33_Full-stack Growth Engineer Prescreening.docx
-2026-04-01 00:20:33,372 - INFO - Moved /Users/mac/Downloads/Full-stack Growth Engineer Prescreening (1).docx → /Users/mac/Downloads/Documents/2026-04-01_00-20-33_Full-stack Growth Engineer Prescreening (1).docx
-2026-04-01 00:20:33,373 - INFO - Moved /Users/mac/Downloads/Forward Learning Workbook.pdf → /Users/mac/Downloads/Documents/2026-04-01_00-20-33_Forward Learning Workbook.pdf
-2026-04-01 00:20:33,373 - INFO - Moved /Users/mac/Downloads/Introduction to Agents.pdf → /Users/mac/Downloads/Documents/2026-04-01_00-20-33_Introduction to Agents.pdf
-2026-04-01 00:23:44,907 - INFO - Moved /Users/mac/Downloads/Agent Tools & Interoperability with Model Context Protocol (MCP).pdf → /Users/mac/Downloads/Documents/2026-04-01_00-23-44_Agent Tools & Interoperability with Model Context Protocol (MCP).pdf
-2026-04-01 00:23:44,908 - INFO - Moved /Users/mac/Downloads/.DS_Store → /Users/mac/Downloads/Others/2026-04-01_00-23-44_.DS_Store
-2026-04-01 15:01:58,821 - INFO - Watching folder: /Users/mac/Downloads
-2026-04-01 15:06:16,555 - INFO - New file detected: /Users/mac/Downloads/.com.google.Chrome.gJ2ZNj
-2026-04-01 15:06:17,562 - INFO - Moved /Users/mac/Downloads/.com.google.Chrome.gJ2ZNj → /Users/mac/Downloads/Others/2026-04-01_15-06-17_.com.google.Chrome.gJ2ZNj
-2026-04-01 15:06:20,359 - INFO - New file detected: /Users/mac/Downloads/Unconfirmed 258664.crdownload
-2026-04-01 15:06:21,364 - INFO - Moved /Users/mac/Downloads/Unconfirmed 258664.crdownload → /Users/mac/Downloads/Others/2026-04-01_15-06-21_Unconfirmed 258664.crdownload
-2026-04-01 15:08:51,632 - INFO - New file detected: /Users/mac/Downloads/.com.google.Chrome.2N24RY
-2026-04-01 15:08:52,633 - INFO - Moved /Users/mac/Downloads/.com.google.Chrome.2N24RY → /Users/mac/Downloads/Others/2026-04-01_15-08-52_.com.google.Chrome.2N24RY
-2026-04-01 15:09:50,503 - INFO - New file detected: /Users/mac/Downloads/Unconfirmed 386811.crdownload
-2026-04-01 15:09:51,505 - INFO - Moved /Users/mac/Downloads/Unconfirmed 386811.crdownload → /Users/mac/Downloads/Others/2026-04-01_15-09-51_Unconfirmed 386811.crdownload
-2026-04-01 15:12:30,102 - INFO - Watching folder: /Users/mac/Downloads
-2026-04-01 15:17:33,883 - INFO - Watching folder: /Users/mac/Downloads
-2026-04-01 15:18:02,371 - INFO - New file detected: /Users/mac/Downloads/.com.google.Chrome.uGUOky
-2026-04-01 15:18:04,373 - WARNING - File not ready: /Users/mac/Downloads/.com.google.Chrome.uGUOky
-2026-04-01 15:18:05,355 - INFO - New file detected: /Users/mac/Downloads/Unconfirmed 477685.crdownload
-2026-04-01 15:18:07,361 - WARNING - File not ready: /Users/mac/Downloads/Unconfirmed 477685.crdownload
-2026-04-01 15:18:07,979 - INFO - New file detected: /Users/mac/Downloads/Agent Quality.pdf
-2026-04-01 15:18:09,986 - INFO - Moved /Users/mac/Downloads/Agent Quality.pdf → /Users/mac/Downloads/Documents/2026-04-01_15-18-09_Agent Quality.pdf
-2026-04-01 15:18:09,986 - INFO - New file detected: /Users/mac/Downloads/Agent Quality.pdf
-2026-04-01 15:18:09,987 - ERROR - Error handling /Users/mac/Downloads/Agent Quality.pdf: [Errno 2] No such file or directory: '/Users/mac/Downloads/Agent Quality.pdf'
-2026-04-01 15:32:25,610 - INFO - Moved /Users/mac/Downloads/.DS_Store → /Users/mac/Downloads/Others/2026-04-01_15-32-25_.DS_Store
-2026-04-01 15:32:27,617 - INFO - Moved /Users/mac/Downloads/Context Engineering_ Sessions & Memory.pdf → /Users/mac/Downloads/Documents/2026-04-01_15-32-27_Context Engineering_ Sessions & Memory.pdf
-2026-04-01 15:32:27,621 - INFO - Watching folder: /Users/mac/Downloads
-2026-04-01 15:33:45,393 - INFO - New file detected: /Users/mac/Downloads/.com.google.Chrome.CO2gBu
-2026-04-01 15:33:47,396 - WARNING - File not ready: /Users/mac/Downloads/.com.google.Chrome.CO2gBu
-2026-04-01 15:33:49,089 - INFO - New file detected: /Users/mac/Downloads/Unconfirmed 875124.crdownload
-2026-04-01 15:33:51,094 - ERROR - Error handling /Users/mac/Downloads/Unconfirmed 875124.crdownload: [Errno 2] No such file or directory: '/Users/mac/Downloads/Unconfirmed 875124.crdownload'
-2026-04-01 15:33:51,095 - INFO - New file detected: /Users/mac/Downloads/Prototype to Production.pdf
-2026-04-01 15:33:53,103 - INFO - Moved /Users/mac/Downloads/Prototype to Production.pdf → /Users/mac/Downloads/Documents/2026-04-01_15-33-53_Prototype to Production.pdf
-2026-04-01 15:33:53,104 - INFO - New file detected: /Users/mac/Downloads/Prototype to Production.pdf
-2026-04-01 15:33:53,104 - ERROR - Error handling /Users/mac/Downloads/Prototype to Production.pdf: [Errno 2] No such file or directory: '/Users/mac/Downloads/Prototype to Production.pdf'
-2026-04-01 15:41:38,849 - INFO - Watching folder: /Users/mac/Downloads
+2026-04-02 14:56:54,999 - INFO - Watching folder: /Users/mac/Downloads
+2026-04-02 14:57:59,995 - INFO - File moved in: /Users/mac/Downloads/Agent Quality.pdf
+2026-04-02 14:58:02,003 - INFO - Moved /Users/mac/Downloads/Agent Quality.pdf → /Users/mac/Downloads/Documents/2026-04-02_14-58-02_Agent Quality.pdf
+2026-04-02 14:58:02,015 - INFO - File moved in: /Users/mac/Downloads/Documents/2026-04-02_14-58-02_Agent Quality.pdf
+2026-04-02 14:58:02,015 - INFO - Skipping already organized file: /Users/mac/Downloads/Documents/2026-04-02_14-58-02_Agent Quality.pdf
+2026-04-02 14:58:42,311 - INFO - File moved in: /Users/mac/Downloads/Probability_and_Statistics_.pdf
+2026-04-02 14:58:44,318 - INFO - Moved /Users/mac/Downloads/Probability_and_Statistics_.pdf → /Users/mac/Downloads/Documents/2026-04-02_14-58-44_Probability_and_Statistics_.pdf
+2026-04-02 14:58:44,330 - INFO - File moved in: /Users/mac/Downloads/Documents/2026-04-02_14-58-44_Probability_and_Statistics_.pdf
+2026-04-02 14:58:44,330 - INFO - Skipping already organized file: /Users/mac/Downloads/Documents/2026-04-02_14-58-44_Probability_and_Statistics_.pdf
