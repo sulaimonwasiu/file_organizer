@@ -1,10 +1,18 @@
-# organizer.py
-
-from pathlib import Path
 import shutil
-from config import WATCH_FOLDER, FILE_CATEGORIES
-from utils import get_timestamp, get_file_extension, is_file_ready
 import logging
+from pathlib import Path
+
+from config import WATCH_FOLDER, FILE_CATEGORIES
+from utils import (
+    get_timestamp,
+    get_file_extension,
+    calculate_file_hash,
+    get_unique_filename,
+    extract_text,
+    is_already_organized
+)
+from classifier import classify_text
+
 
 def get_category(extension):
     for category, extensions in FILE_CATEGORIES.items():
@@ -12,19 +20,51 @@ def get_category(extension):
             return category
     return "Others"
 
+
 def organize_file(file_path: Path):
     if not file_path.is_file():
         return
 
+    # 🚫 Prevent reprocessing
+    if is_already_organized(file_path):
+        return
+
     ext = get_file_extension(file_path)
-    category = get_category(ext)
+
+    # 🧠 AI classification
+    text = extract_text(file_path)
+    ai_category = classify_text(text)
+
+    if ai_category != "Others":
+        category = Path("Research") / ai_category
+    else:
+        category = Path(get_category(ext))
 
     target_folder = WATCH_FOLDER / category
-    target_folder.mkdir(exist_ok=True)
+    target_folder.mkdir(parents=True, exist_ok=True)
 
+    try:
+        file_hash = calculate_file_hash(file_path)
+    except Exception as e:
+        logging.error(f"Hashing failed for {file_path}: {e}")
+        return
+
+    # 🔍 Duplicate detection
+    for existing_file in target_folder.iterdir():
+        if existing_file.is_file():
+            try:
+                if calculate_file_hash(existing_file) == file_hash:
+                    logging.info(f"Duplicate found, deleting: {file_path}")
+                    file_path.unlink()
+                    return
+            except Exception:
+                continue
+
+    # 🏷️ Smart rename
     timestamp = get_timestamp()
-    new_name = f"{timestamp}_{file_path.name}"
-    target_path = target_folder / new_name
+    base_name = f"{timestamp}_{file_path.name}"
+    unique_name = get_unique_filename(target_folder, base_name)
+    target_path = target_folder / unique_name
 
     try:
         shutil.move(str(file_path), str(target_path))
@@ -32,14 +72,14 @@ def organize_file(file_path: Path):
     except Exception as e:
         logging.error(f"Error moving {file_path}: {e}")
 
+
 def organize_all():
+    from utils import is_file_ready
 
     for file in WATCH_FOLDER.iterdir():
         if file.is_file():
             try:
                 if is_file_ready(str(file)):
                     organize_file(file)
-                else:
-                    logging.warning(f"Skipping (not ready): {file}")
             except Exception as e:
                 logging.error(f"Error processing {file}: {e}")

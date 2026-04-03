@@ -6,7 +6,7 @@ from watchdog.events import FileSystemEventHandler
 
 # Local imports
 from organizer import organize_file
-from utils import is_file_ready
+from utils import is_file_ready, is_already_organized
 from config import WATCH_FOLDER, FILE_CATEGORIES
 
 
@@ -16,16 +16,6 @@ def get_category_folders():
     """
     return set(FILE_CATEGORIES.keys()) | {"Others", "Research"}
 
-
-def is_already_organized(file_path: Path):
-    """
-    Check if file is already inside a category folder.
-    """
-    try:
-        relative = file_path.relative_to(WATCH_FOLDER)
-        return relative.parts[0] in get_category_folders()
-    except ValueError:
-        return False
 
 
 class FileHandler(FileSystemEventHandler):

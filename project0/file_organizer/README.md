@@ -1,146 +1,266 @@
-# File Organizer (project0)
+# 📂 Intelligent File Organizer
 
-A small automation tool that watches a folder and automatically organizes incoming files by type. It uses watchdog for filesystem events and custom rules to categorize and move files.
+An event-driven Python automation system that **automatically organizes files in your Downloads folder** using:
 
-## 🚀 Features
+*   📁 Rule-based categorization (by file type)
+* 🧠 AI-powered classification (offline, no API)
+* 🔁 Real-time file monitoring
+* 🧹 Duplicate detection (hash-based)
+* 🏷️ Smart renaming (collision-safe)
 
-- Folder watcher for new and moved files
-- File readiness check before processing
-- Automatic categorization via organizer module
-- Resilient retry path for partially-written files
-- Logging and error handling
+---
 
-## 📁 Project structure
+## 🚀 Overview
 
-- `main.py`: entry point for running the watcher
-- `watcher.py`: filesystem event handler and monitor loop
-- `organizer.py`: file categorization/move logic
-- `utils.py`: helper utilities (e.g., `is_file_ready`)
-- `config.py`: configurable constants and defaults
-- `logger.py`: logging setup
+This project is a **production-style automation tool** that eliminates manual file organization.
 
-## ⚙️ Requirements
+It watches your Downloads folder and intelligently moves files into structured directories such as:
 
-- Python 3.10+
-- Dependencies in `requirements.txt` (or install directly below)
-
-## 🛠️ Install
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+```
+Downloads/
+├── Documents/
+├── Images/
+├── Videos/
+├── Archives/
+└── Research/
+    ├── PowerSystems/
+    ├── MachineLearning/
+    ├── Finance/
+    └── ControlSystems/
 ```
 
-If `requirements.txt` is not present:
+---
 
-```bash
-pip install watchdog
+## ✨ Features
+
+### ✅ Real-Time File Monitoring
+
+* Uses watchdog to detect file creation and movement
+* Processes files instantly (no polling loops)
+
+### 🧠 AI-Based Classification (Offline)
+
+* Uses local embeddings (no API required)
+* Classifies documents into:
+
+  * Power Systems
+  * Machine Learning
+  * Finance
+  * Control Systems
+
+### 📁 Rule-Based Fallback
+
+* Files without meaningful text are categorized by extension:
+
+  * `.pdf`, `.docx` → Documents
+  * `.jpg`, `.png` → Images
+  * etc.
+
+### 🔁 Duplicate Detection
+
+* Uses file hashing (MD5)
+* Automatically deletes duplicate files
+
+### 🏷️ Smart Renaming
+
+* Prevents overwriting files
+* Adds timestamps and resolves naming conflicts
+
+### ⚡ Startup + Real-Time Processing
+
+* Organizes existing files on startup
+* Continues monitoring for new files
+
+### 🛡️ Safe Processing
+
+* Skips files already organized
+* Avoids processing incomplete downloads
+
+---
+
+## 🧠 System Architecture
+
 ```
+           INPUT (Downloads)
+                  │
+                  ▼
+        File Watcher (watchdog)
+                  │
+                  ▼
+        Validation Layer
+    (ready check, ignore rules)
+                  │
+                  ▼
+        AI Classification Layer
+      (text extraction + embeddings)
+                  │
+                  ▼
+        Deduplication + Renaming
+                  │
+                  ▼
+        Organized Storage
+```
+
+---
+
+## 📦 Installation
+
+### 1. Clone the Repository
+
+```
+git clone https://github.com/your-username/file-organizer.git
+cd file-organizer
+```
+
+---
+
+### 2. Create Virtual Environment (Recommended)
+
+```
+python -m venv venv
+source venv/bin/activate  # Mac/Linux
+```
+
+---
+
+### 3. Install Dependencies
+
+```
+pip install watchdog sentence-transformers PyPDF2
+```
+
+---
 
 ## ▶️ Usage
 
-Run from repository root:
+### Run the Application
 
-```bash
-python main.py --path "/Users/myuser/Downloads" --recursive --log-level INFO
+```
+python main.py
 ```
 
-If you do not pass `--path`, it defaults to `config.WATCH_FOLDER` (usually `~/Downloads`).
+### What Happens:
 
-### Options
+1. Initial scan organizes existing files in Downloads
+2. Watcher starts monitoring for new files
+3. Files are automatically:
 
-- `--path`: folder to watch and organize (default from `config.py`)
-- `--recursive`: watch subfolders recursively
-- `--dry-run`: show actions without moving files
-- `--log-level`: `DEBUG`, `INFO`, `WARNING`, `ERROR` (default `INFO`)
+   * Classified
+   * Renamed
+   * Moved
 
-### Example
+---
 
-1. real operation:
+## ⚙️ Configuration
 
-    ```bash
-    python main.py --path ~/Downloads --recursive
-    ```
+Edit `config.py` to customize behavior:
 
-2. check changes without touching files:
+```
+WATCH_FOLDER = Path.home() / "Downloads"
 
-    ```bash
-    python main.py --path ~/Downloads --dry-run --log-level DEBUG
-    ```
-
-## 🧩 How it works
-
-### 1) Watcher
-
-`watcher.py` registers a handler on a directory with `watchdog.observers.Observer`.
-
-- `FileHandler.on_created`: handles new files
-- `FileHandler.on_moved`: handles files moved into watched folder
-- `FileHandler.on_modified`: retry attempt on file updates
-
-### 2) Readiness check
-
-`organize_file_path(path)` calls `is_file_ready(path)` from `utils.py` to avoid processing incomplete files.
-It retries up to 4 times with a short delay.
-
-### 3) Organizer
-
-`organizer.organize_file(path)` contains logic to determine destination category and move the file.
-This module is intentionally pluggable; add rules in `organizer.py`.
-
-## 🧪 Testing
-
-Use pytest and temporary filesystem fixtures:
-
-```bash
-pip install pytest
-pytest
+FILE_CATEGORIES = {
+    "Images": [".jpg", ".jpeg", ".png", ".gif"],
+    "Documents": [".pdf", ".docx", ".txt"],
+    "Videos": [".mp4", ".mkv"],
+    "Archives": [".zip", ".rar"],
+}
 ```
 
-### Suggested test coverage
+---
 
-- `is_file_ready()` returns False for locked/incomplete files
-- `organize_file_path()` retries until ready and logs warnings
-- `FileHandler` triggers dest path on creation/move
+## 🧠 AI Classification Details
 
-## 🧾 Logging
+* Model: `all-MiniLM-L6-v2`
+* Runs locally (offline)
+* Uses semantic similarity to classify text
 
-`logger.py` should be configured with a rotating file or console stream. Example:
+### Workflow:
 
-```python
-import logging
+1. Extract text from file (PDF/TXT)
+2. Generate embedding
+3. Compare with predefined category embeddings
+4. Assign best match
 
-logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
+---
+
+## ⚠️ Notes
+
+### Hugging Face Warning
+
+You may see:
+
+```
+Warning: You are sending unauthenticated requests to the HF Hub
 ```
 
-## 📦 Packaging
+This is not an error. It simply means:
 
-To package as a module:
+* Model is being downloaded without authentication
+* Can be ignored for local use
 
-1. Add `pyproject.toml`/`setup.cfg`
-2. Declare entry point `file_organizer=main:main`
-3. Publish or install as editable mode
+---
 
-## 💡 Notes
+### Performance Considerations
 
-- Works best on local file systems (watchdog may behave differently on remote/NFS)
-- For production, add lock-file support and backlog persistence
+* Duplicate detection is currently O(n) per folder
+* Can be optimized using a hash cache (future improvement)
 
-## 🏗️ Improvements to consider
+---
 
-- Rule-based classification from a config file
-- Duplicate detection and no-op handling
-- Optional recursive directory watching
-- CLI with `click` and meaningful return codes
+## 🧪 Testing Scenarios
 
-## 🤝 Contributing
+* Add files with same name → should rename safely
+* Add duplicate files → should delete duplicate
+* Add PDFs with different topics → should classify correctly
+* Add large files → should wait until fully downloaded
 
-1. Fork repository
-2. Create feature branch
-3. Add tests
-4. Open PR with description
+---
+
+## 🛠️ Project Structure
+
+```
+file_organizer/
+├── main.py          # Entry point
+├── config.py        # Configuration
+├── organizer.py     # Core logic
+├── watcher.py       # File system watcher
+├── utils.py         # Helper functions
+├── classifier.py    # AI classification
+└── logger.py        # Logging setup
+```
+
+---
+
+## 🔮 Future Improvements
+
+* 📊 Metadata storage (SQLite)
+* 🔍 Search interface for organized files
+* 🧠 Advanced NLP (summarization, tagging)
+* ⚡ Hash caching for faster duplicate detection
+* 🖥️ CLI tool (`organizer --watch`)
+* 🔄 Background service (auto-start on boot)
+
+---
+
+## 💡 Use Cases
+
+* Researchers organizing papers
+* Developers managing downloads
+* Students handling study materials
+* Anyone with a cluttered Downloads folder 😄
+
+---
+
+## 🧑‍💻 Author
+
+Built as part of a journey into:
+
+* Automation Engineering
+* AI-powered systems
+* Intelligent workflows
+
+---
 
 ## 📜 License
 
-MIT
+MIT License
