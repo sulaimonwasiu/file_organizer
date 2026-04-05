@@ -1,0 +1,16 @@
+setup.py
+file_organizer/__init__.py
+file_organizer/classifier.py
+file_organizer/cli.py
+file_organizer/config.py
+file_organizer/logger.py
+file_organizer/main.py
+file_organizer/organizer.py
+file_organizer/utils.py
+file_organizer/watcher.py
+file_organizer.egg-info/PKG-INFO
+file_organizer.egg-info/SOURCES.txt
+file_organizer.egg-info/dependency_links.txt
+file_organizer.egg-info/entry_points.txt
+file_organizer.egg-info/requires.txt
+file_organizer.egg-info/top_level.txt

@@ -1,20 +1,29 @@
-# 📂 Intelligent File Organizer
+# 📂 Intelligent File Organizer (CLI + AI Powered)
 
-An event-driven Python automation system that **automatically organizes files in your Downloads folder** using:
+An event-driven Python automation tool that **automatically organizes files in your Downloads folder** using:
 
-*   📁 Rule-based categorization (by file type)
-* 🧠 AI-powered classification (offline, no API)
+* 📁 Rule-based categorization (by file type)
+* 🧠 AI-powered classification (offline, no API required)
 * 🔁 Real-time file monitoring
 * 🧹 Duplicate detection (hash-based)
 * 🏷️ Smart renaming (collision-safe)
+* 💻 Full CLI interface (`organizer` command)
 
 ---
 
-## 🚀 Overview
+# 🚀 Overview
 
-This project is a **production-style automation tool** that eliminates manual file organization.
+This project is a **production-style automation + CLI tool** designed to eliminate clutter in your Downloads folder.
 
-It watches your Downloads folder and intelligently moves files into structured directories such as:
+It:
+
+1. Scans existing files
+2. Watches for new files in real-time
+3. Classifies and organizes them intelligently
+
+---
+
+# 🧱 Folder Structure After Organization
 
 ```
 Downloads/
@@ -23,62 +32,92 @@ Downloads/
 ├── Videos/
 ├── Archives/
 └── Research/
-    ├── PowerSystems/
     ├── MachineLearning/
+    ├── PowerSystems/
     ├── Finance/
     └── ControlSystems/
 ```
 
 ---
 
-## ✨ Features
+# ✨ Features
 
-### ✅ Real-Time File Monitoring
+## ✅ CLI-Based Tool
 
-* Uses watchdog to detect file creation and movement
-* Processes files instantly (no polling loops)
+Run everything via:
 
-### 🧠 AI-Based Classification (Offline)
-
-* Uses local embeddings (no API required)
-* Classifies documents into:
-
-  * Power Systems
-  * Machine Learning
-  * Finance
-  * Control Systems
-
-### 📁 Rule-Based Fallback
-
-* Files without meaningful text are categorized by extension:
-
-  * `.pdf`, `.docx` → Documents
-  * `.jpg`, `.png` → Images
-  * etc.
-
-### 🔁 Duplicate Detection
-
-* Uses file hashing (MD5)
-* Automatically deletes duplicate files
-
-### 🏷️ Smart Renaming
-
-* Prevents overwriting files
-* Adds timestamps and resolves naming conflicts
-
-### ⚡ Startup + Real-Time Processing
-
-* Organizes existing files on startup
-* Continues monitoring for new files
-
-### 🛡️ Safe Processing
-
-* Skips files already organized
-* Avoids processing incomplete downloads
+```
+organizer watch
+organizer run
+organizer classify file.pdf
+```
 
 ---
 
-## 🧠 System Architecture
+## 🔁 Real-Time File Monitoring
+
+* Uses `watchdog`
+* Detects file creation and movement instantly
+* No polling or manual refresh
+
+---
+
+## 🧠 AI-Based Classification (Offline)
+
+* Uses `sentence-transformers`
+* Model: `all-MiniLM-L6-v2`
+* No API or subscription required
+
+### Classification Categories:
+
+* Machine Learning
+* Power Systems
+* Finance
+* Control Systems
+
+---
+
+## 📁 Rule-Based Fallback
+
+If AI fails or text is insufficient:
+
+* `.pdf`, `.docx`, `.txt` → Documents
+* `.jpg`, `.png` → Images
+* `.mp4`, `.mkv` → Videos
+* `.zip`, `.rar` → Archives
+
+---
+
+## 🧹 Duplicate Detection
+
+* Uses file hashing (MD5)
+* Automatically removes duplicate files
+
+---
+
+## 🏷️ Smart Renaming
+
+* Prevents overwriting
+* Adds timestamps to resolve conflicts
+
+---
+
+## ⚡ Startup + Real-Time Processing
+
+* Organizes existing files on startup (`organizer run`)
+* Continues monitoring (`organizer watch`)
+
+---
+
+## 🛡️ Safe Processing
+
+* Ignores already organized folders
+* Skips incomplete downloads
+* Prevents infinite re-processing loops
+
+---
+
+# 🧠 System Architecture
 
 ```
            INPUT (Downloads)
@@ -91,8 +130,8 @@ Downloads/
     (ready check, ignore rules)
                   │
                   ▼
-        AI Classification Layer
-      (text extraction + embeddings)
+        Classification Layer
+   (AI + keyword + filename signals)
                   │
                   ▼
         Deduplication + Renaming
@@ -103,9 +142,9 @@ Downloads/
 
 ---
 
-## 📦 Installation
+# 📦 Installation
 
-### 1. Clone the Repository
+## 1. Clone Repository
 
 ```
 git clone https://github.com/your-username/file-organizer.git
@@ -114,7 +153,7 @@ cd file-organizer
 
 ---
 
-### 2. Create Virtual Environment (Recommended)
+## 2. Create Virtual Environment
 
 ```
 python -m venv venv
@@ -123,37 +162,71 @@ source venv/bin/activate  # Mac/Linux
 
 ---
 
-### 3. Install Dependencies
+## 3. Install Dependencies
 
 ```
-pip install watchdog sentence-transformers PyPDF2
+pip install -r requirements.txt
+```
+
+OR manually:
+
+```
+pip install typer watchdog sentence-transformers PyPDF2
 ```
 
 ---
 
-## ▶️ Usage
-
-### Run the Application
+## 4. Install CLI Tool (IMPORTANT)
 
 ```
-python main.py
+pip install -e .
 ```
 
-### What Happens:
-
-1. Initial scan organizes existing files in Downloads
-2. Watcher starts monitoring for new files
-3. Files are automatically:
-
-   * Classified
-   * Renamed
-   * Moved
+👉 This enables the `organizer` command globally.
 
 ---
 
-## ⚙️ Configuration
+# ▶️ Usage
 
-Edit `config.py` to customize behavior:
+## 🔹 Organize Once
+
+```
+organizer run
+```
+
+👉 Scans and organizes existing files
+
+---
+
+## 🔹 Start Real-Time Watcher
+
+```
+organizer watch
+```
+
+👉 Keeps running and organizes new files automatically
+
+---
+
+## 🔹 Classify a Single File
+
+```
+organizer classify file.pdf
+```
+
+---
+
+## 🔹 Help Menu
+
+```
+organizer --help
+```
+
+---
+
+# ⚙️ Configuration
+
+Edit `file_organizer/config.py`:
 
 ```
 WATCH_FOLDER = Path.home() / "Downloads"
@@ -168,99 +241,149 @@ FILE_CATEGORIES = {
 
 ---
 
-## 🧠 AI Classification Details
+# 🧠 AI Classification Details
 
-* Model: `all-MiniLM-L6-v2`
-* Runs locally (offline)
-* Uses semantic similarity to classify text
+## Workflow
 
-### Workflow:
-
-1. Extract text from file (PDF/TXT)
-2. Generate embedding
-3. Compare with predefined category embeddings
-4. Assign best match
+1. Extract text (first few pages of PDF)
+2. Generate embeddings
+3. Compare with category descriptions
+4. Apply confidence threshold
+5. Assign best category
 
 ---
 
-## ⚠️ Notes
+## ⚠️ Known Limitations
 
-### Hugging Face Warning
+* PDF text extraction may fail for scanned documents
+* Embedding model is lightweight (not highly specialized)
+* Classification accuracy depends on text quality
 
-You may see:
+---
+
+## 🔧 Improvements Implemented
+
+* Rich category descriptions
+* Confidence threshold
+* Hybrid rule + AI classification
+* Filename-based signal boosting
+
+---
+
+# ⚠️ Notes
+
+## Hugging Face Warning
 
 ```
 Warning: You are sending unauthenticated requests to the HF Hub
 ```
 
-This is not an error. It simply means:
-
-* Model is being downloaded without authentication
-* Can be ignored for local use
+✔ Safe to ignore
+✔ Model is cached locally after first download
 
 ---
 
-### Performance Considerations
+# 🧪 Testing Scenarios
 
-* Duplicate detection is currently O(n) per folder
-* Can be optimized using a hash cache (future improvement)
-
----
-
-## 🧪 Testing Scenarios
-
-* Add files with same name → should rename safely
-* Add duplicate files → should delete duplicate
-* Add PDFs with different topics → should classify correctly
-* Add large files → should wait until fully downloaded
+* Same filename → renamed correctly
+* Duplicate file → removed
+* AI papers → classified under MachineLearning
+* Large downloads → processed after completion
+* Files inside subfolders → ignored
 
 ---
 
-## 🛠️ Project Structure
+# 🛠️ Project Structure
 
 ```
 file_organizer/
-├── main.py          # Entry point
-├── config.py        # Configuration
-├── organizer.py     # Core logic
-├── watcher.py       # File system watcher
-├── utils.py         # Helper functions
-├── classifier.py    # AI classification
-└── logger.py        # Logging setup
+├── __init__.py
+├── cli.py          # CLI entry point
+├── config.py
+├── organizer.py
+├── watcher.py
+├── classifier.py
+├── utils.py
+└── logger.py
+
+setup.py            # CLI configuration
 ```
 
 ---
 
-## 🔮 Future Improvements
+# 🔥 CLI Architecture
 
-* 📊 Metadata storage (SQLite)
-* 🔍 Search interface for organized files
-* 🧠 Advanced NLP (summarization, tagging)
-* ⚡ Hash caching for faster duplicate detection
-* 🖥️ CLI tool (`organizer --watch`)
-* 🔄 Background service (auto-start on boot)
+```
+User Command
+   │
+   ▼
+Typer CLI (cli.py)
+   │
+   ▼
+Core Modules
+(organizer, watcher, classifier)
+```
 
 ---
 
-## 💡 Use Cases
+# 🚨 Troubleshooting
+
+## ❌ ModuleNotFoundError: file_organizer
+
+Fix:
+
+```
+pip uninstall file-organizer -y
+pip install -e .
+```
+
+Ensure:
+
+* `__init__.py` exists
+* You are in project root
+
+---
+
+## ❌ CLI Command Not Found
+
+Fix:
+
+```
+pip install -e .
+```
+
+---
+
+# 🔮 Future Improvements
+
+* 📊 SQLite metadata storage
+* 🔍 File search interface
+* 🧠 Fine-tuned classifier
+* ⚡ Hash caching
+* 🖥️ Background daemon (auto-start)
+* 📦 PyPI deployment (`pip install organizer`)
+
+---
+
+# 💡 Use Cases
 
 * Researchers organizing papers
 * Developers managing downloads
-* Students handling study materials
-* Anyone with a cluttered Downloads folder 😄
+* Students managing course materials
+* General file cleanup automation
 
 ---
 
-## 🧑‍💻 Author
+# 🧑‍💻 Author
 
 Built as part of a journey into:
 
 * Automation Engineering
-* AI-powered systems
-* Intelligent workflows
+* Backend Systems
+* AI-powered workflows
 
 ---
 
-## 📜 License
+# 📜 License
 
 MIT License

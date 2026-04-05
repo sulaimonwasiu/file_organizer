@@ -1,0 +1,4 @@
+typer
+watchdog
+sentence-transformers
+PyPDF2

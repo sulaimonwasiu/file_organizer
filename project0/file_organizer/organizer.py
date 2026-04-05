@@ -2,8 +2,8 @@ import shutil
 import logging
 from pathlib import Path
 
-from config import WATCH_FOLDER, FILE_CATEGORIES
-from utils import (
+from file_organizer.config import WATCH_FOLDER, FILE_CATEGORIES
+from file_organizer.utils import (
     get_timestamp,
     get_file_extension,
     calculate_file_hash,
@@ -11,7 +11,7 @@ from utils import (
     extract_text,
     is_already_organized
 )
-from classifier import classify_text
+from file_organizer.classifier import classify_text
 
 
 def get_category(extension):

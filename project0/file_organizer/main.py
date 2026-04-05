@@ -1,7 +1,7 @@
-from logger import setup_logger
-from config import WATCH_FOLDER
-from watcher import start_watching
-from organizer import organize_all
+from file_organizer.logger import setup_logger
+from file_organizer.config import WATCH_FOLDER
+from file_organizer.watcher import start_watching
+from file_organizer.organizer import organize_all
 
 
 def main():

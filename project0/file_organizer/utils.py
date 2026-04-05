@@ -4,7 +4,7 @@ import hashlib
 import os
 import time
 
-from config import WATCH_FOLDER, FILE_CATEGORIES
+from file_organizer.config import WATCH_FOLDER, FILE_CATEGORIES
 
 
 def get_timestamp():

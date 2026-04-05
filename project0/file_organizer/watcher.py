@@ -5,9 +5,9 @@ from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
 # Local imports
-from organizer import organize_file
-from utils import is_file_ready, is_already_organized
-from config import WATCH_FOLDER, FILE_CATEGORIES
+from file_organizer.organizer import organize_file
+from file_organizer.utils import is_file_ready, is_already_organized
+from file_organizer.config import WATCH_FOLDER, FILE_CATEGORIES
 
 
 def get_category_folders():

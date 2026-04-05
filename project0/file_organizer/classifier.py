@@ -1,4 +1,7 @@
+from pathlib import Path
 from sentence_transformers import SentenceTransformer, util
+
+from file_organizer.utils import extract_text
 
 # Load once
 model = SentenceTransformer("all-MiniLM-L6-v2")
@@ -51,3 +54,11 @@ def classify_text(text):
         return "Others"
 
     return best_category
+
+
+def classify_file(file_path: Path | str):
+    if not isinstance(file_path, Path):
+        file_path = Path(file_path)
+
+    text = extract_text(file_path)
+    return classify_text(text)
