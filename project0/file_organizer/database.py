@@ -59,3 +59,36 @@ def insert_file(filename, original_path, new_path, category, file_hash):
 
     conn.commit()
     conn.close()
+
+
+def get_file_by_hash(file_hash):
+    from file_organizer.database import get_connection
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT id, filename, new_path FROM files WHERE file_hash = ?",
+        (file_hash,)
+    )
+
+    result = cursor.fetchone()
+    conn.close()
+
+    return result
+
+
+def update_file_record(file_id, filename, original_path, new_path, category):
+    from file_organizer.database import get_connection
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        UPDATE files
+        SET filename = ?, original_path = ?, new_path = ?, category = ?
+        WHERE id = ?
+    """, (filename, str(original_path), str(new_path), category, file_id))
+
+    conn.commit()
+    conn.close()

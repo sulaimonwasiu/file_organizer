@@ -15,6 +15,13 @@ from file_organizer.utils import (
 )
 from file_organizer.classifier import classify_text
 
+# 🆕 NEW: database functions
+from file_organizer.database import (
+    get_file_by_hash,
+    insert_file,
+    update_file_record
+)
+
 
 def get_category(extension: str) -> str:
     """Get the category for a given file extension."""
@@ -34,19 +41,8 @@ def classify_file(file_path: Path) -> Path:
         category = Path("Research") / ai_category
     else:
         category = Path(get_category(ext))
+
     return category
-
-
-def find_duplicate(target_folder: Path, file_hash: str) -> Path | None:
-    """Find a duplicate file in the target folder based on hash."""
-    for existing_file in target_folder.iterdir():
-        if existing_file.is_file():
-            try:
-                if calculate_file_hash(existing_file) == file_hash:
-                    return existing_file
-            except Exception:
-                continue
-    return None
 
 
 def organize_file(file_path: Path) -> None:
@@ -57,33 +53,105 @@ def organize_file(file_path: Path) -> None:
     if is_already_organized(file_path):
         return
 
+    # -----------------------------
+    # 📂 Classification
+    # -----------------------------
     category = classify_file(file_path)
+    db_category = str(category)
+
     target_folder = WATCH_FOLDER / category
     target_folder.mkdir(parents=True, exist_ok=True)
 
+    # -----------------------------
+    # 🧠 Compute hash
+    # -----------------------------
     try:
         file_hash = calculate_file_hash(file_path)
     except Exception as e:
         logging.error(f"Failed to calculate hash for {file_path}: {e}")
         return
 
-    duplicate = find_duplicate(target_folder, file_hash)
-    if duplicate:
-        logging.info(f"Duplicate found, removing {file_path}")
-        file_path.unlink()
-        return
+    # -----------------------------
+    # 🧠 SMART DUPLICATE LOGIC (DB-based)
+    # -----------------------------
+    record = get_file_by_hash(file_hash)
 
+    if record:
+        file_id, existing_filename, existing_path = record
+        existing_path = Path(existing_path)
+
+        # ✅ CASE 1: File exists physically
+        if existing_path.exists():
+            logging.info(f"Duplicate exists on disk. Deleting new file: {file_path}")
+
+            try:
+                file_path.unlink()
+            except Exception as e:
+                logging.error(f"Failed to delete duplicate: {e}")
+                return
+
+            # Optional: refresh DB metadata
+            update_file_record(
+                file_id=file_id,
+                filename=existing_filename,
+                original_path=existing_path,
+                new_path=existing_path,
+                category=db_category
+            )
+
+            return
+
+        # ✅ CASE 2: DB record exists but file missing
+        else:
+            logging.info(f"DB record exists but file missing. Replacing with new file: {file_path}")
+            replacing_existing = True
+    else:
+        replacing_existing = False
+
+    # -----------------------------
+    # 🏷️ Smart rename
+    # -----------------------------
     timestamp = get_timestamp()
     clean_name = strip_existing_timestamp(file_path.name)
     base_name = f"{timestamp}_{clean_name}"
     unique_name = get_unique_filename(target_folder, base_name)
     target_path = target_folder / unique_name
 
+    # -----------------------------
+    # 🚚 Move file
+    # -----------------------------
     try:
         shutil.move(str(file_path), str(target_path))
-        logging.info(f"Organized {file_path} to {target_path}")
+        logging.info(f"Organized {file_path} → {target_path}")
     except Exception as e:
         logging.error(f"Failed to move {file_path} to {target_path}: {e}")
+        return
+
+    # -----------------------------
+    # 🆕 SAVE OR UPDATE DATABASE
+    # -----------------------------
+    try:
+        if record and not existing_path.exists():
+            # CASE 2 → update existing record
+            update_file_record(
+                file_id=file_id,
+                filename=file_path.name,
+                original_path=file_path,
+                new_path=target_path,
+                category=db_category
+            )
+        else:
+            # New file → insert
+            insert_file(
+                filename=file_path.name,
+                original_path=file_path,
+                new_path=target_path,
+                category=db_category,
+                file_hash=file_hash
+            )
+
+    except Exception as e:
+        logging.error(f"DB operation failed for {file_path}: {e}")
 
 
 def organize_all() -> None:
