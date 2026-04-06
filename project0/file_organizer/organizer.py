@@ -38,11 +38,13 @@ def classify_file(file_path: Path) -> Path:
     ai_category = classify_text(text)
 
     if ai_category != "Others":
-        category = Path("Research") / ai_category
+        folder_path = Path("Research") / ai_category
+        db_category = ai_category
     else:
-        category = Path(get_category(ext))
+        folder_path = Path(get_category(ext))
+        db_category = get_category(ext)
 
-    return category
+    return db_category, folder_path
 
 
 def organize_file(file_path: Path) -> None:
@@ -56,10 +58,11 @@ def organize_file(file_path: Path) -> None:
     # -----------------------------
     # 📂 Classification
     # -----------------------------
-    category = classify_file(file_path)
-    db_category = str(category)
+    # category = classify_file(file_path)
+    db_category, folder_path = classify_file(file_path)
+    
 
-    target_folder = WATCH_FOLDER / category
+    target_folder = WATCH_FOLDER / folder_path
     target_folder.mkdir(parents=True, exist_ok=True)
 
     # -----------------------------
