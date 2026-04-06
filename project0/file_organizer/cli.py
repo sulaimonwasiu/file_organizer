@@ -2,6 +2,7 @@ import typer
 from pathlib import Path
 
 from file_organizer.config import WATCH_FOLDER
+from file_organizer.logger import setup_logger
 
 app = typer.Typer()
 
@@ -11,6 +12,7 @@ def watch():
     """
     Start real-time file monitoring
     """
+    setup_logger()
     from file_organizer.watcher import start_watching
 
     typer.echo(f"Watching folder: {WATCH_FOLDER}")
@@ -22,6 +24,7 @@ def run():
     """
     Run one-time organization (no watcher)
     """
+    setup_logger()
     from file_organizer.organizer import organize_file
 
     typer.echo("Running one-time organization...")

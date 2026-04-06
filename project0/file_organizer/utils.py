@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import os
 import time
+import re
 
 from file_organizer.config import WATCH_FOLDER, FILE_CATEGORIES
 
@@ -72,4 +73,9 @@ def extract_text(file_path):
         return text.strip()
     except:
         return ""
+    
+
+def strip_existing_timestamp(filename: str) -> str:
+    pattern = r"^(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}_)+"
+    return re.sub(pattern, "", filename)
     

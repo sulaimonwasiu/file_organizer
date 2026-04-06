@@ -1,0 +1,61 @@
+import sqlite3
+from pathlib import Path
+from datetime import datetime
+
+DB_PATH = Path.home() / ".file_organizer.db"
+
+
+def get_connection():
+    return sqlite3.connect(DB_PATH)
+
+
+def init_db():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS files (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        filename TEXT,
+        original_path TEXT,
+        new_path TEXT,
+        category TEXT,
+        file_hash TEXT UNIQUE,
+        created_at TIMESTAMP
+    )
+    """)
+
+    conn.commit()
+    conn.close()
+
+
+def file_exists(file_hash):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT 1 FROM files WHERE file_hash = ?", (file_hash,))
+    result = cursor.fetchone()
+
+    conn.close()
+    return result is not None
+
+
+def insert_file(filename, original_path, new_path, category, file_hash):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    INSERT OR IGNORE INTO files 
+    (filename, original_path, new_path, category, file_hash, created_at)
+    VALUES (?, ?, ?, ?, ?, ?)
+    """, (
+        filename,
+        str(original_path),
+        str(new_path),
+        category,
+        file_hash,
+        datetime.now()
+    ))
+
+    conn.commit()
+    conn.close()
