@@ -21,7 +21,9 @@ def init_db():
         new_path TEXT,
         category TEXT,
         file_hash TEXT UNIQUE,
-        created_at TIMESTAMP
+        created_at TIMESTAMP,
+        extension TEXT,
+        file_size INTEGER
     )
     """)
 
@@ -40,21 +42,52 @@ def file_exists(file_hash):
     return result is not None
 
 
-def insert_file(filename, original_path, new_path, category, file_hash):
-    conn = get_connection()
+# def insert_file(filename, original_path, new_path, category, file_hash):
+#     conn = get_connection()
+#     cursor = conn.cursor()
+
+#     cursor.execute("""
+#     INSERT OR IGNORE INTO files 
+#     (filename, original_path, new_path, category, file_hash, created_at)
+#     VALUES (?, ?, ?, ?, ?, ?)
+#     """, (
+#         filename,
+#         str(original_path),
+#         str(new_path),
+#         category,
+#         file_hash,
+#         datetime.now()
+#     ))
+
+#     conn.commit()
+#     conn.close()
+
+def save_file_record(
+    filename,
+    original_path,
+    new_path,
+    category,
+    file_hash,
+    extension=None,
+    file_size=None
+):
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
     cursor.execute("""
-    INSERT OR IGNORE INTO files 
-    (filename, original_path, new_path, category, file_hash, created_at)
-    VALUES (?, ?, ?, ?, ?, ?)
+        INSERT OR IGNORE INTO files (
+            filename, original_path, new_path, category, file_hash, created_at, extension, file_size
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         filename,
-        str(original_path),
-        str(new_path),
+        original_path,
+        new_path,
         category,
         file_hash,
-        datetime.now()
+        datetime.now().isoformat(),
+        extension,
+        file_size
     ))
 
     conn.commit()

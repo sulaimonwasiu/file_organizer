@@ -142,248 +142,201 @@ If AI fails or text is insufficient:
 
 ---
 
-# 📦 Installation
+## ⚙️ Installation
 
-## 1. Clone Repository
+### 1. Clone the repository
 
-```
-git clone https://github.com/your-username/file-organizer.git
+```bash
+git clone <your-repo-url>
 cd file-organizer
 ```
 
 ---
 
-## 2. Create Virtual Environment
+### 2. Create virtual environment
 
-```
+```bash
 python -m venv venv
-source venv/bin/activate  # Mac/Linux
+source venv/bin/activate  # macOS/Linux
+venv\Scripts\activate     # Windows
 ```
 
 ---
 
-## 3. Install Dependencies
+### 3. Install dependencies
 
-```
+```bash
 pip install -r requirements.txt
 ```
 
-OR manually:
+---
 
+## 🧱 Database Initialization
+
+The system uses SQLite.
+
+Initialize the database:
+
+```python
+from file_organizer.database import init_db
+init_db()
 ```
-pip install typer watchdog sentence-transformers PyPDF2
-```
+
+Or automatically via CLI (recommended).
 
 ---
 
-## 4. Install CLI Tool (IMPORTANT)
+## ▶️ Usage
 
-```
-pip install -e .
-```
+### Run Organizer Once
 
-👉 This enables the `organizer` command globally.
-
----
-
-# ▶️ Usage
-
-## 🔹 Organize Once
-
-```
+```bash
 organizer run
 ```
 
-👉 Scans and organizes existing files
-
 ---
 
-## 🔹 Start Real-Time Watcher
+### Start Watch Mode
 
-```
+```bash
 organizer watch
 ```
 
-👉 Keeps running and organizes new files automatically
-
 ---
 
-## 🔹 Classify a Single File
+### Classify a File
 
-```
-organizer classify file.pdf
+```bash
+organizer classify path/to/file.pdf
 ```
 
 ---
 
-## 🔹 Help Menu
+### Search Files
 
-```
-organizer --help
-```
-
----
-
-# ⚙️ Configuration
-
-Edit `file_organizer/config.py`:
-
-```
-WATCH_FOLDER = Path.home() / "Downloads"
-
-FILE_CATEGORIES = {
-    "Images": [".jpg", ".jpeg", ".png", ".gif"],
-    "Documents": [".pdf", ".docx", ".txt"],
-    "Videos": [".mp4", ".mkv"],
-    "Archives": [".zip", ".rar"],
-}
+```bash
+organizer search "Research/MachineLearning"
 ```
 
 ---
 
-# 🧠 AI Classification Details
+### View Stats
 
-## Workflow
-
-1. Extract text (first few pages of PDF)
-2. Generate embeddings
-3. Compare with category descriptions
-4. Apply confidence threshold
-5. Assign best category
-
----
-
-## ⚠️ Known Limitations
-
-* PDF text extraction may fail for scanned documents
-* Embedding model is lightweight (not highly specialized)
-* Classification accuracy depends on text quality
-
----
-
-## 🔧 Improvements Implemented
-
-* Rich category descriptions
-* Confidence threshold
-* Hybrid rule + AI classification
-* Filename-based signal boosting
-
----
-
-# ⚠️ Notes
-
-## Hugging Face Warning
-
-```
-Warning: You are sending unauthenticated requests to the HF Hub
-```
-
-✔ Safe to ignore
-✔ Model is cached locally after first download
-
----
-
-# 🧪 Testing Scenarios
-
-* Same filename → renamed correctly
-* Duplicate file → removed
-* AI papers → classified under MachineLearning
-* Large downloads → processed after completion
-* Files inside subfolders → ignored
-
----
-
-# 🛠️ Project Structure
-
-```
-file_organizer/
-├── __init__.py
-├── cli.py          # CLI entry point
-├── config.py
-├── organizer.py
-├── watcher.py
-├── classifier.py
-├── utils.py
-└── logger.py
-
-setup.py            # CLI configuration
+```bash
+organizer stats
 ```
 
 ---
 
-# 🔥 CLI Architecture
+## ⚠️ Important Notes
+
+### 📌 Category Format
+
+Categories are stored as:
 
 ```
-User Command
-   │
-   ▼
-Typer CLI (cli.py)
-   │
-   ▼
-Core Modules
-(organizer, watcher, classifier)
+Research/MachineLearning
 ```
+
+So searching must match this format unless normalization is added.
 
 ---
 
-# 🚨 Troubleshooting
+### 📌 File Readiness
 
-## ❌ ModuleNotFoundError: file_organizer
+The system ensures files are fully written before processing to avoid:
 
-Fix:
-
-```
-pip uninstall file-organizer -y
-pip install -e .
-```
-
-Ensure:
-
-* `__init__.py` exists
-* You are in project root
+* Partial reads
+* Corrupted classification
+* Failed hashing
 
 ---
 
-## ❌ CLI Command Not Found
+### 📌 Idempotent Processing
 
-Fix:
+Files are processed safely:
 
-```
-pip install -e .
-```
-
----
-
-# 🔮 Future Improvements
-
-* 📊 SQLite metadata storage
-* 🔍 File search interface
-* 🧠 Fine-tuned classifier
-* ⚡ Hash caching
-* 🖥️ Background daemon (auto-start)
-* 📦 PyPI deployment (`pip install organizer`)
+* No repeated timestamp stacking
+* No uncontrolled duplication
+* Consistent results across runs
 
 ---
 
-# 💡 Use Cases
+## 🧠 Design Philosophy
 
-* Researchers organizing papers
-* Developers managing downloads
-* Students managing course materials
-* General file cleanup automation
+This project is built around:
+
+### ✅ State Consistency
+
+Database and filesystem are kept in sync.
+
+### ✅ Idempotency
+
+Running the organizer multiple times produces stable results.
+
+### ✅ Extensibility
+
+The system is designed to evolve into:
+
+* Web dashboard
+* Research assistant platform
+* File intelligence system
 
 ---
 
-# 🧑‍💻 Author
+## 🔮 Future Improvements
 
-Built as part of a journey into:
-
-* Automation Engineering
-* Backend Systems
-* AI-powered workflows
+* 🌐 Web UI (FastAPI + frontend dashboard)
+* 🧹 Repair command (sync DB ↔ filesystem)
+* 🔁 Duplicate management tools
+* 📈 Analytics dashboard
+* 🤖 Improved AI classification (LLMs / embeddings)
+* ☁️ Cloud sync support
 
 ---
 
-# 📜 License
+## 🐞 Troubleshooting
+
+### Files not being processed?
+
+* Ensure watcher is running
+* Check logs
+* Verify `is_file_ready` logic
+
+---
+
+### Search returns nothing?
+
+* Confirm category format matches DB
+* Check if files were inserted correctly
+
+---
+
+### Duplicate handling unexpected?
+
+* Verify file hash computation
+* Ensure database is initialized
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+* Fork the repo
+* Create a feature branch
+* Submit a pull request
+
+---
+
+## 📄 License
 
 MIT License
+
+---
+
+## 👨‍💻 Author
+
+Built as part of a larger vision toward:
+
+> **AI-powered research and file intelligence systems**

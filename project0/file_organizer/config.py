@@ -1,5 +1,6 @@
 from pathlib import Path
 
+DB_PATH = Path.home() / ".file_organizer.db"
 WATCH_FOLDER = Path.home() / "Downloads"
 
 FILE_CATEGORIES = {
@@ -8,5 +9,4 @@ FILE_CATEGORIES = {
     "Videos": [".mp4", ".mkv"],
     "Archives": [".zip", ".rar"],
 }
-
 

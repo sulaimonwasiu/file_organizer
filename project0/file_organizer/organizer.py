@@ -18,7 +18,8 @@ from file_organizer.classifier import classify_text
 # 🆕 NEW: database functions
 from file_organizer.database import (
     get_file_by_hash,
-    insert_file,
+    save_file_record,
+    #insert_file,
     update_file_record
 )
 
@@ -145,12 +146,14 @@ def organize_file(file_path: Path) -> None:
             )
         else:
             # New file → insert
-            insert_file(
-                filename=file_path.name,
-                original_path=file_path,
-                new_path=target_path,
-                category=db_category,
-                file_hash=file_hash
+            save_file_record(
+                filename=target_path.name,
+                original_path=str(file_path),
+                new_path=str(target_path),
+                category=str(db_category),
+                file_hash=file_hash,
+                extension=target_path.suffix,
+                file_size=target_path.stat().st_size
             )
 
     except Exception as e:
