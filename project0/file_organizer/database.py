@@ -42,26 +42,6 @@ def file_exists(file_hash):
     return result is not None
 
 
-# def insert_file(filename, original_path, new_path, category, file_hash):
-#     conn = get_connection()
-#     cursor = conn.cursor()
-
-#     cursor.execute("""
-#     INSERT OR IGNORE INTO files 
-#     (filename, original_path, new_path, category, file_hash, created_at)
-#     VALUES (?, ?, ?, ?, ?, ?)
-#     """, (
-#         filename,
-#         str(original_path),
-#         str(new_path),
-#         category,
-#         file_hash,
-#         datetime.now()
-#     ))
-
-#     conn.commit()
-#     conn.close()
-
 def save_file_record(
     filename,
     original_path,
@@ -71,7 +51,7 @@ def save_file_record(
     extension=None,
     file_size=None
 ):
-    conn = sqlite3.connect(DB_PATH)
+    conn = get_connection()
     cursor = conn.cursor()
 
     cursor.execute("""

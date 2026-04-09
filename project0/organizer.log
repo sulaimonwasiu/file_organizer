@@ -7,3 +7,8 @@
 2026-04-08 19:31:01,743 - WARNING - '[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json
 2026-04-08 19:31:01,744 - WARNING - Retrying in 1s [Retry 1/5].
 2026-04-08 22:44:35,556 - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-09 12:24:48,699 - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-04-09 12:48:15,014 - WARNING - File still being written: /Users/mac/Downloads/Unconfirmed 83686.crdownload
+2026-04-09 12:48:15,015 - WARNING - File still being written: /Users/mac/Downloads/Unconfirmed 83686.crdownload
+2026-04-09 12:48:17,355 - WARNING - File still being written: /Users/mac/Downloads/Data-Driven Modeling of Distributed Energy Resources and Applications.pdf
+2026-04-09 12:48:17,355 - WARNING - File still being written: /Users/mac/Downloads/Data-Driven Modeling of Distributed Energy Resources and Applications.pdf
