@@ -4,6 +4,7 @@ import hashlib
 import os
 import time
 import re
+from pypdf import PdfReader
 
 from file_organizer.config import WATCH_FOLDER, FILE_CATEGORIES
 
@@ -59,11 +60,9 @@ def is_already_organized(file_path: Path):
         return False
 
 
-
-from PyPDF2 import PdfReader
-
 def extract_text(file_path):
     try:
+        # Try to read as PDF first
         reader = PdfReader(file_path)
         text = ""
 
@@ -72,7 +71,12 @@ def extract_text(file_path):
 
         return text.strip()
     except:
-        return ""
+        # Fallback: try to read as plain text
+        try:
+            with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
+                return f.read()[:5000]  # limit text length
+        except:
+            return ""
     
 
 def strip_existing_timestamp(filename: str) -> str:

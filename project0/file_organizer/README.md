@@ -32,7 +32,7 @@
          │                       │                       │
          ▼                       ▼                       ▼
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Validation    │───▶│ Deduplication  │───▶│   Database      │
+│   Validation    │───▶│ Deduplication   │───▶│   Database      │
 │   & Safety      │    │   & Renaming    │    │   (SQLite)      │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
          │                       │                       │
@@ -45,6 +45,8 @@
 
 ## 🚀 Quick Start
 
+**Author:** Wasiu Sulaimon • **Email:** sulaimonwasiu13@gmail.com • **Repository:** https://github.com/sulaimonwasiu/file_organizer.git
+
 ### Prerequisites
 
 - Python 3.8+
@@ -55,8 +57,8 @@
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/file-organizer.git
-   cd file-organizer
+   git clone https://github.com/sulaimonwasiu13/file_organizer.git
+   cd file_organizer
    ```
 
 2. **Create virtual environment**
@@ -269,45 +271,7 @@ python -m pytest tests/integration/
 3. Check organization results
 4. Verify database entries
 
-## 🚀 Deployment
-
-### Docker Deployment
-
-```dockerfile
-FROM python:3.9-slim
-
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-
-COPY . .
-RUN python -c "from file_organizer.database import init_db; init_db()"
-
-EXPOSE 8001
-CMD ["uvicorn", "file_organizer.api.main:app", "--host", "0.0.0.0", "--port", "8001"]
-```
-
-### Systemd Service
-
-Create `/etc/systemd/system/file-organizer.service`:
-
-```ini
-[Unit]
-Description=Intelligent File Organizer
-After=network.target
-
-[Service]
-Type=simple
-User=your-user
-WorkingDirectory=/path/to/file-organizer
-ExecStart=/path/to/venv/bin/python -m uvicorn file_organizer.api.main:app --host 127.0.0.1 --port 8001
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
-## 🔍 Troubleshooting
+##  Troubleshooting
 
 ### Common Issues
 
@@ -353,8 +317,8 @@ We welcome contributions! Please follow these steps:
 ### Development Setup
 
 ```bash
-git clone <your-fork-url>
-cd file-organizer
+git clone https://github.com/sulaimonwasiu/file_organizer.git
+cd file_organizer
 python -m venv venv
 source venv/bin/activate
 pip install -r requirements-dev.txt
@@ -403,9 +367,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support
 
-- 📧 Email: support@file-organizer.com
-- 🐛 Issues: [GitHub Issues](https://github.com/your-repo/issues)
-- 📖 Documentation: [Wiki](https://github.com/your-repo/wiki)
+- 📧 Email: sulaimonwasiu13@gmail.com
+- 🐛 Issues: [GitHub Issues](https://github.com/sulaimonwasiu13/file_organizer/issues)
+- 📖 Documentation: [Wiki](https://github.com/sulaimonwasiu13/file_organizer/wiki)
 
 ---
 

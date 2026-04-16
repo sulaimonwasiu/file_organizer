@@ -33,7 +33,7 @@ def file_types():
 
 
 @router.get("/recent")
-def recent(limit: int = 10):
+def recent(limit: int = 5):
     return get_recent_activity(limit)
 
 

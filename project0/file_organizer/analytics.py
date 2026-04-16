@@ -163,7 +163,7 @@ def get_file_type_distribution():
 # -------------------------------
 # 🕒 RECENT ACTIVITY
 # -------------------------------
-def get_recent_activity(limit: int = 10):
+def get_recent_activity(limit: int = 5):
     """
     Returns recently organized files.
     """
@@ -188,6 +188,78 @@ def get_recent_activity(limit: int = 10):
         }
         for row in results
     ]
+
+
+def search_files(query: str, limit: int = 50):
+    """
+    Search files by category.
+    """
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    search_pattern = f"%{query.strip().lower()}%"
+    cursor.execute(
+        """
+        SELECT filename, category, new_path, original_path, created_at
+        FROM files
+        WHERE LOWER(category) LIKE ?
+        ORDER BY created_at DESC
+        LIMIT ?
+        """,
+        (search_pattern, limit),
+    )
+
+    results = cursor.fetchall()
+    conn.close()
+
+    return [
+        {
+            "filename": row[0],
+            "category": row[1],
+            "new_path": row[2],
+            "original_path": row[3],
+            "created_at": row[4],
+        }
+        for row in results
+    ]
+
+
+def get_file_stats():
+    """
+    Returns summary statistics for files.
+    """
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT COUNT(*) FROM files")
+    total_files = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(DISTINCT category) FROM files")
+    total_categories = cursor.fetchone()[0]
+
+    cursor.execute("SELECT COUNT(DISTINCT extension) FROM files")
+    total_extensions = cursor.fetchone()[0]
+
+    cursor.execute(
+        """
+        SELECT file_hash, COUNT(*) as count
+        FROM files
+        GROUP BY file_hash
+        HAVING count > 1
+        """
+    )
+    duplicates = cursor.fetchall()
+    duplicate_files = sum(row[1] - 1 for row in duplicates)
+
+    conn.close()
+
+    return {
+        "total_files": total_files,
+        "total_categories": total_categories,
+        "total_extensions": total_extensions,
+        "duplicate_files": duplicate_files,
+        "duplicate_groups": len(duplicates),
+    }
 
 
 # -------------------------------
