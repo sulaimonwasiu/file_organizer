@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 File Organizer Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src=\"https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js\"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-chart-line header-icon"></i>
+                <div>
+                    <h1>File Organizer Dashboard</h1>
+                    <p class="subtitle">Real-time file organization analytics</p>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>Live</span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Overview Cards -->
+            <div class="overview-cards">
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Files</h3>
+                        <div id="total-files" class="metric-value">--</div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-copy"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Duplicates</h3>
+                        <div id="duplicate-count" class="metric-value">--</div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Categories</h3>
+                        <div id="category-count" class="metric-value">--</div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Storage Used</h3>
+                        <div id="storage-size" class="metric-value">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="main-content">
+                <div class="chart-section">
+                    <div class="section-header">
+                        <i class="fas fa-chart-pie"></i>
+                        <h2>Category Distribution</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoriesChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="section-header">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h2>Activity Over Time</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="activityChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <div class="section-header">
+                        <i class="fas fa-file-alt"></i>
+                        <h2>File Types</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="fileTypesChart" width="300" height="250"></canvas>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="section-header">
+                        <i class="fas fa-history"></i>
+                        <h2>Recent Activity</h2>
+                    </div>
+                    <ul id="recent" class="activity-list">
+                        <li class="loading">Loading recent activity...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 File Organizer - Real-time file organization analytics</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
